@@ -35,7 +35,7 @@ jobs:
           yes | "$SDKMANAGER" --licenses
 
       - name: Build debug APK
-        run: ./gradlew :app:assemblePlayDebug --no-daemon -Dorg.gradle.jvmargs="-Xmx2g -XX:MaxMetaspaceSize=768m -XX:+UseParallelGC" -Dorg.gradle.workers.max=2 -Pkotlin.daemon.jvm.options=-Xmx4g -PabortOnError=false
+        run: ./gradlew :app:assemblePlayDebug --no-daemon -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=768m -XX:+UseParallelGC" -Dorg.gradle.workers.max=2 -Pkotlin.daemon.jvm.options=-Xmx6g -PabortOnError=false
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
