@@ -1,0 +1,42 @@
+name: Build Muse Browser APK
+
+# Builds the Muse Browser fork (DuckDuckGo Android + picture translation
+# and manga reader) and uploads the debug APK as an artifact.
+# Runs automatically on pushes to the muse-browser branch, or manually.
+
+on:
+  push:
+    branches: [muse-browser]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager "platform-tools" "platforms;android-36" "platforms;android-35" "platforms;android-34" "build-tools;36.0.0" "build-tools;35.0.0" "ndk;30.0.16248370"
+          yes | sdkmanager --licenses
+
+      - name: Build debug APK
+        run: ./gradlew :app:assemblePlayDebug --no-daemon -Dorg.gradle.jvmargs="-Xmx2g -XX:MaxMetaspaceSize=768m -XX:+UseParallelGC" -Dorg.gradle.workers.max=2 -Pkotlin.daemon.jvm.options=-Xmx4g -PabortOnError=false
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: muse-browser-apk
+          path: app/build/outputs/apk/play/debug/*.apk
+          if-no-files-found: error
