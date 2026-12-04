@@ -259,6 +259,23 @@
             android:exported="false"
             android:label="@string/appName" />
 
+        <!-- Muse Browser: picture translation + built-in manga reader -->
+        <activity
+            android:name="com.muse.browser.MuseTranslateActivity"
+            android:exported="false"
+            android:label="Muse Translate"
+            android:theme="@style/Theme.DuckDuckGo.App" />
+        <activity
+            android:name="com.muse.browser.MuseReaderActivity"
+            android:exported="false"
+            android:label="Muse Reader"
+            android:theme="@style/Theme.DuckDuckGo.App" />
+        <activity
+            android:name="com.muse.browser.MuseSettingsActivity"
+            android:exported="false"
+            android:label="Muse Settings"
+            android:theme="@style/Theme.DuckDuckGo.App" />
+
         <activity
             android:name="com.duckduckgo.app.browser.customtabs.CustomTabActivity"
             android:windowSoftInputMode="adjustResize|stateAlwaysHidden"
