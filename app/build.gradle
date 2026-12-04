@@ -22,7 +22,7 @@ ext {
 
 android {
     defaultConfig {
-        applicationId "com.duckduckgo.mobile.android"
+        applicationId "com.muse.browser"
 
         minSdk min_sdk
         targetSdk target_sdk
@@ -476,6 +476,13 @@ dependencies {
     implementation "com.squareup.logcat:logcat:_"
     implementation "com.squareup.moshi:moshi-kotlin:_"
     implementation "com.squareup.okhttp3:okhttp-tls:_"
+    // Muse Browser: on-device OCR + translation for picture translation (Ascent-style)
+    implementation "com.google.mlkit:text-recognition:16.0.1"
+    implementation "com.google.mlkit:text-recognition-japanese:16.0.1"
+    implementation "com.google.mlkit:text-recognition-korean:16.0.1"
+    implementation "com.google.mlkit:text-recognition-chinese:16.0.1"
+    implementation "com.google.mlkit:translate:17.0.3"
+    implementation "com.google.mlkit:language-id:17.0.6"
     implementation("io.github.pcmind:leveldb:_") {
         exclude group: 'com.google.guava', module: 'guava'
     }
