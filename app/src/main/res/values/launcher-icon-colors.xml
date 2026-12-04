@@ -16,11 +16,11 @@
   -->
 
 <resources>
-    <color name="ic_launcher_red_background">@color/mandarin50</color>
+    <color name="ic_launcher_red_background">#6D28D9</color>
     <color name="ic_launcher_gold_background">#E8932C</color>
     <color name="ic_launcher_green_background">@color/lilypad60</color>
     <color name="ic_launcher_purple_background">@color/blossom70</color>
-    <color name="ic_launcher_blue_background">@color/pondwater60</color>
+    <color name="ic_launcher_blue_background">#4F46E5</color>
     <color name="ic_launcher_black_background">#212121</color>
     <color name="ic_launcher_pink_background">#D576A4</color>
 </resources>
